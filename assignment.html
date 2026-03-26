@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Finder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .hero { background: linear-gradient(to right, #4facfe, #00f2fe); color: white; padding: 80px 20px; text-align: center; }
+    .card { transition: transform 0.2s; }
+    .card:hover { transform: scale(1.03); }
+    footer { background: #222; color: white; padding: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#">EventFinder</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Discover Events Near You</h1>
+  <p>Find exciting events happening around you.</p>
+</section>
+
+<!-- Search Bar -->
+<div class="container my-4">
+  <input type="text" id="search" class="form-control" placeholder="Search events...">
+</div>
+
+<!-- Events Section -->
+<section id="events" class="container my-5">
+  <h2 class="text-center mb-4">Featured Events</h2>
+  <div class="row" id="eventContainer"></div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container my-5">
+  <h2 class="text-center mb-3">Contact</h2>
+  <p class="text-center">Email: info@example.com | Phone: +123456789</p>
+</section>
+
+<footer>
+  <p>© 2026 EventFinder</p>
+</footer>
+
+<script>
+  const events = [
+    {
+      name: "Music Festival",
+      date: "April 10, 2026 - 6:00 PM",
+      location: "Lahore",
+      description: "Enjoy live music performances from top artists."
+    },
+    {
+      name: "Tech Conference",
+      date: "May 5, 2026 - 9:00 AM",
+      location: "Islamabad",
+      description: "Explore the latest in technology and innovation."
+    },
+    {
+      name: "Art Exhibition",
+      date: "April 20, 2026 - 11:00 AM",
+      location: "Karachi",
+      description: "Discover stunning artworks by talented artists."
+    },
+    {
+      name: "Food Carnival",
+      date: "April 15, 2026 - 4:00 PM",
+      location: "Rawalpindi",
+      description: "Taste delicious cuisines from around the world."
+    }
+  ];
+
+  const container = document.getElementById("eventContainer");
+  const searchInput = document.getElementById("search");
+
+  function displayEvents(filteredEvents) {
+    container.innerHTML = "";
+    filteredEvents.forEach(event => {
+      container.innerHTML += `
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">${event.name}</h5>
+              <p><strong>Date:</strong> ${event.date}</p>
+              <p><strong>Location:</strong> ${event.location}</p>
+              <p>${event.description}</p>
+              <button class="btn btn-primary">Register</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+    const filtered = events.filter(e => e.name.toLowerCase().includes(query));
+    displayEvents(filtered);
+  });
+
+  // Simulate fetch
+  setTimeout(() => {
+    displayEvents(events);
+  }, 500);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+//
